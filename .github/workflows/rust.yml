@@ -4,15 +4,11 @@ permissions:
   contents: read
   pull-requests: write
 
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+on: push
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Build
@@ -25,7 +21,7 @@ jobs:
           args: --examples --benches --verbose
 
   build-wasm:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Wasm build
@@ -39,7 +35,7 @@ jobs:
           args: --no-default-features --target wasm32-unknown-unknown
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Run tests
@@ -52,7 +48,7 @@ jobs:
           args: --release --verbose
 
   fmt:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Check Rustfmt Code Style
@@ -66,7 +62,7 @@ jobs:
           args: --all -- --check
 
   clippy:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Check clippy warnings
@@ -80,10 +76,10 @@ jobs:
           args: --all-targets -- -D warnings
 
   spelling:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - name: Checkout Actions Repository
-      uses: actions/checkout@v2
-    - name: Spell Check Repo
-      uses: crate-ci/typos@685eb3d55be2f85191e8c84acb9f44d7756f84ab
+      - name: Checkout Actions Repository
+        uses: actions/checkout@v2
+      - name: Spell Check Repo
+        uses: crate-ci/typos@685eb3d55be2f85191e8c84acb9f44d7756f84ab
 
